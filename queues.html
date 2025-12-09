@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Queues</title>
+  </head>
+  <body>
+    <script>
+      let queue = [];
+      let currentSize = queue.length;
+      let maxSize = 5;
+      function enqueue(value) {
+        if (queue.length < maxSize) {
+          queue[currentSize] = value;
+          currentSize++;
+        } else {
+          alert("queue full");
+        }
+      }
+      function display() {
+        console.log(queue);
+      }
+      function dequues() {
+        if (currentSize > 0) {
+          for (let i = 1; i < queue.length; i++) {
+            queue[i] = queue[i + 1];
+          }
+          currentSize--;
+          queue.length = currentSize;
+        }
+      }
+      enqueue(10);
+    </script>
+  </body>
+</html>

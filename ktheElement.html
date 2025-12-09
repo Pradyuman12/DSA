@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /*  let arr = [1, 2, 3, 4, 5];
+          let k = Number(prompt("enter number"));
+          k = k % arr.length;
+          for (let j = 0; j < k; j++) {
+            let copy = arr[0];
+            for (let i = 0; i < arr.length - 1; i++) {
+              arr[i] = arr[i + 1];
+            }
+            arr[arr.length - 1] = copy;
+          }
+          console.log(arr);*/
+
+      let arr = [1, 2, 3, 4, 5];
+      let temp = new Array(arr.length);
+      let k = Number(prompt("enter numbur "));
+      k = k % arr.length;
+      for (let i = 0; i < arr.length; i++) {
+        temp[i] = arr[(i + k) % arr.length];
+      }
+      console.log(arr);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class Node {
+        constructor(data) {
+          this.data = data;
+          this.next = null;
+        }
+      }
+
+      class LinkedList {
+        constructor() {
+          this.head = null;
+        }
+
+        // Insert at end
+        insert(data) {
+          let newNode = new Node(data);
+
+          if (!this.head) {
+            this.head = newNode;
+            return;
+          }
+
+          let current = this.head;
+          while (current.next) {
+            current = current.next;
+          }
+          current.next = newNode;
+        }
+
+        // Delete at a given position
+        deleteAtPosition(position) {
+          if (!this.head) {
+            console.log("List is empty");
+            return;
+          }
+
+          // If head needs to be removed
+          if (position === 0) {
+            this.head = this.head.next;
+            return;
+          }
+
+          let current = this.head;
+          let prev = null;
+          let index = 0;
+
+          // Traverse to the position
+          while (current !== null && index < position) {
+            prev = current;
+            current = current.next;
+            index++;
+          }
+
+          // Position out of range
+          if (current === null) {
+            console.log("Position out of range");
+            return;
+          }
+
+          // Skip node
+          prev.next = current.next;
+        }
+
+        // Print list
+        print() {
+          let current = this.head;
+          let result = "";
+          while (current) {
+            result += current.data + " -> ";
+            current = current.next;
+          }
+          console.log(result + "null");
+        }
+      }
+
+      // Example Usage
+      let list = new LinkedList();
+      list.insert(10);
+      list.insert(20);
+      list.insert(30);
+      list.insert(40);
+
+      console.log("Original List:");
+      list.print();
+
+      console.log("After deleting at position 2 (value 30):");
+      list.deleteAtPosition(2);
+      list.print();
+    </script>
+  </body>
+</html>

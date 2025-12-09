@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let s = prompt("enter string");
+      let ispallendrome = true;
+      let i = 0;
+      let j = s.length - 1;
+      while (i < j) {
+        if (s.charAt(i) !== s.charAt(j)) {
+          ispallendrome = false;
+          break;
+        }
+        i++;
+        j--;
+      }
+      if (ispallendrome) {
+        console.log(" pallendeome");
+      } else {
+        console.log("not pallendeome");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let n = [10, 1, 6, 19, 9, 7, 14, 3, 15, 2];
+      let left = n.length - 1;
+      let right = 0;
+      while (left > right) {
+        let temp = n[left];
+        n[left] = n[right];
+        n[right] = temp;
+        left--;
+        right++;
+      }
+      console.log(n);
+    </script>
+  </body>
+</html>

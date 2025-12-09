@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function binarySearch(arr, target) {
+        let last = arr.length - 1;
+        let fast = 0;
+        while (fast <= last) {
+          let mid = Math.floor((last + fast) / 2);
+          if (arr[mid] === target) {
+            return mid;
+          } else if (arr[mid] > target) {
+            mid = mid - 1;
+          } else {
+            mid = mid + 1;
+          }
+        }
+        return -1;
+      }
+      let arr = [2, 5, 8, 7, 9, 6, 15, 41];
+
+      console.log(binarySearch(arr, 15));
+    </script>
+  </body>
+</html>

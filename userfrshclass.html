@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      class List {
+        constructor(data) {
+          this.head = {
+            value: data,
+            next: null,
+          };
+          this.tail = this.head;
+          this.size = 1;
+        }
+        appendNode(nodeData) {
+          let nodenew = {
+            value: nodeData,
+            next: null,
+          };
+          this.tail.next = nodenew;
+          this.tail = nodenew;
+          this.size++;
+        }
+
+        traversing() {
+          let counter = 0;
+          let currentNode = this.head;
+          while (counter < this.size) {
+            //console.log(currentNode);
+            currentNode = currentNode.next;
+            counter++;
+          }
+        }
+        insertNode(index, value) {
+          let count = 1;
+          let currNode = this.head;
+          while (count > index) {
+            count++;
+            currNode = currNode.next;
+          }
+          let currnext = currNode.next;
+          currNode.next = {
+            value: value,
+            next: currnext,
+          };
+          // console.log(currnext);
+        }
+      }
+
+      let link = new List(200);
+      link.appendNode(100);
+      link.appendNode(50);
+      link.appendNode(10);
+      link.appendNode(60);
+      link.appendNode(500);
+      //link.traversing();
+      // link.insertNode(2, 4000);
+
+      console.log(link);
+    </script>
+  </body>
+</html>

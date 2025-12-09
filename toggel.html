@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let s = prompt("enter string");
+      console.log(s);
+
+      let toggle = "";
+      for (let i = 0; i <= s.length - 1; i++) {
+        let ch = s.charCodeAt(i);
+        if (ch >= 65 && ch <= 95) {
+          toggle = toggle + String.fromCharCode(ch + 32);
+        }
+        if (ch >= 97 && ch <= 122) {
+          toggle = toggle + String.fromCharCode(ch - 32);
+        }
+      }
+      console.log(toggle);
+    </script>
+  </body>
+</html>
